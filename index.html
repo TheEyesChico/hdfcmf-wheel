@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1530">
+<title>HDFC Mutual Fund · Wheel of Facts · Groww Next ’26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ======================= DESIGN TOKENS ======================= */
+:root{
+  --navy:#0A1530; --navy2:#10224d; --navy3:#173172; --blue:#1E4FA8; --sky:#7FB0FF;
+  --red:#E2232A; --orange:#F4622B; --cream:#F7F3EA; --ink:#0B1635; --mut:#A9B8DA;
+  --ok:#22C55E; --warn:#F5B93D; --r:20px;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--font);color:#fff;background:var(--navy);
+  min-height:100vh;min-height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;
+  background:
+    radial-gradient(900px 500px at 12% 8%,rgba(46,98,200,.38),transparent 60%),
+    radial-gradient(700px 500px at 92% 96%,rgba(226,35,42,.18),transparent 60%),
+    linear-gradient(180deg,#0B1A40 0%,#0A1530 100%);
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit}
+em{font-style:normal;color:var(--orange)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:10px}
+
+/* ======================= SHELL ======================= */
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;position:relative;z-index:1}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;flex:none}
+.bar-l{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.01em;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);white-space:nowrap}
+.chip b{color:var(--warn)}
+.chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 1.8s infinite}
+#hud{display:none}
+#hud.on{display:inline-flex}
+.logo{flex:none;background:#fff;border-radius:12px;padding:5px 9px;display:flex;align-items:center;height:46px;box-shadow:0 6px 20px rgba(0,0,0,.28);user-select:none;-webkit-user-select:none}
+.logo img{height:34px;width:auto;display:block;max-width:150px}
+.logo-fallback[hidden]{display:none}
+.logo-fallback{display:flex;flex-direction:column;align-items:stretch;line-height:1;font-weight:800;min-width:92px}
+.logo-fallback b{background:var(--red);color:#fff;font-size:17px;letter-spacing:.04em;padding:3px 8px 2px;text-align:center;border-radius:3px 3px 0 0}
+.logo-fallback i{font-style:normal;background:#0B3A82;color:#fff;font-size:8.5px;letter-spacing:.22em;padding:3px 4px;text-align:center;border-radius:0 0 3px 3px}
+
+main{flex:1;position:relative;min-height:0}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:6px 16px 14px;-webkit-overflow-scrolling:touch}
+.screen.active{display:flex;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.wrap{width:100%;max-width:1040px;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.legal{flex:none;padding:7px 14px calc(8px + env(safe-area-inset-bottom));font-size:10px;line-height:1.35;color:rgba(255,255,255,.55);text-align:center;border-top:1px solid rgba(255,255,255,.08);background:rgba(5,10,28,.5)}
+
+/* ======================= BUTTONS ======================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:99px;font-weight:800;font-size:16px;letter-spacing:.01em;
+  background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;box-shadow:0 10px 28px rgba(226,35,42,.35);transition:transform .15s,box-shadow .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.btn.light{background:#fff;color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.btn.sm{padding:10px 16px;font-size:14px}
+.btn.block{width:100%}
+.link{font-size:13px;color:var(--mut);text-decoration:underline;padding:8px}
+
+/* ======================= WELCOME ======================= */
+#s-welcome .wrap{justify-content:center;align-items:flex-start;gap:16px;position:relative;z-index:1;padding-bottom:70px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+h1{font-size:clamp(34px,7.2vw,66px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.sub{font-size:clamp(15px,2.2vw,20px);color:#D5DEF5;max-width:560px;line-height:1.45}
+.hinglish{font-weight:800;color:var(--warn);letter-spacing:.02em}
+.teaser{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:var(--r);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px);max-width:560px}
+.teaser .num{font-size:clamp(30px,7vw,46px);font-weight:800;line-height:1;background:linear-gradient(135deg,#fff,var(--warn));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.teaser p{font-size:13.5px;color:#D5DEF5;line-height:1.4}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:.35;pointer-events:none;z-index:0}
+
+/* ======================= FORM CARD ======================= */
+.card{background:var(--cream);color:var(--ink);border-radius:24px;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4);width:100%;max-width:520px;margin:0 auto}
+.card h2{font-size:24px;letter-spacing:-.01em;margin-bottom:4px}
+.card .lead{font-size:14px;color:#4A5879;margin-bottom:16px;line-height:1.45}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4A5879;margin-bottom:5px}
+.field input{width:100%;padding:14px 14px;border-radius:14px;border:2px solid #D9D3C3;background:#fff;color:var(--ink);font-size:16px;outline:none;transition:border-color .15s}
+.field input:focus{border-color:var(--blue)}
+.field.err input{border-color:var(--red)}
+.field .msg{color:var(--red);font-size:12px;margin-top:4px;min-height:0;font-weight:600}
+.pfx{display:flex;align-items:stretch}
+.pfx span{display:flex;align-items:center;padding:0 12px;background:#EAE4D3;border:2px solid #D9D3C3;border-right:0;border-radius:14px 0 0 14px;font-weight:700;color:#4A5879}
+.pfx input{border-radius:0 14px 14px 0}
+.or{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8A93AA;margin:2px 0 10px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#D9D3C3}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;color:#3A4764;margin:12px 0 14px;padding:10px;border-radius:12px;background:#EFE9D8}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--red)}
+.consent.err{outline:2px solid var(--red)}
+
+/* ======================= PROFILE ======================= */
+.prog{height:6px;border-radius:9px;background:#E3DDCB;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--orange));transition:width .35s}
+.qlabel{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:4px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px;border-radius:16px;background:#fff;border:2px solid #E3DDCB;text-align:left;color:var(--ink);font-weight:700;font-size:15px;transition:transform .12s,border-color .12s,background .12s;min-height:64px}
+.opt small{font-weight:500;font-size:11.5px;color:#6A7590}
+.opt .ic{font-size:22px;line-height:1}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:var(--red);background:#FFF1EC}
+.opt.wide{grid-column:span 2}
+.backrow{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.backrow .link{color:#6A7590}
+
+/* ======================= WHEEL SCREEN ======================= */
+#s-wheel .wrap{display:grid;grid-template-columns:1fr;gap:10px;align-content:start;justify-items:center}
+.mission{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;width:100%}
+.mission h2{font-size:clamp(20px,4.6vw,30px);letter-spacing:-.015em;line-height:1.1}
+.mission p{color:#D5DEF5;font-size:14px;max-width:420px}
+.pips{display:flex;gap:8px;justify-content:center;align-items:center}
+.pip{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;border:2px dashed rgba(255,255,255,.35);color:rgba(255,255,255,.5);transition:all .3s}
+.pip.done{border:2px solid var(--ok);background:rgba(34,197,94,.2);color:#fff;transform:scale(1.05)}
+.pips small{font-size:12px;color:var(--mut);margin-left:6px;font-weight:600}
+.wheel-box{position:relative;width:min(88vw,54vh,500px);aspect-ratio:1;margin:2px auto}
+.wheel-rot{position:absolute;inset:0;will-change:transform;filter:drop-shadow(0 18px 34px rgba(0,0,0,.5))}
+.wheel-rot svg{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-10px;left:50%;width:44px;height:54px;margin-left:-22px;z-index:3;transform-origin:50% 20%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.pointer.tick{animation:tick .16s linear infinite}
+.hub-btn{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 30% 25%,#fff,#FFE7D6 55%,#F6B28A);color:var(--red);font-weight:800;font-size:clamp(13px,3.3vw,19px);letter-spacing:.04em;
+  box-shadow:0 0 0 6px rgba(10,21,48,.9),0 10px 24px rgba(0,0,0,.4);display:grid;place-items:center;transition:transform .15s}
+.hub-btn:not(:disabled){animation:beat 1.6s infinite}
+.hub-btn:disabled{filter:grayscale(.6);animation:none}
+.hint{font-size:13px;color:var(--mut);text-align:center}
+.seg.done{opacity:.4}
+@media (min-width:900px) and (orientation:landscape){
+  #s-wheel .wrap{grid-template-columns:minmax(300px,520px) 1fr;gap:36px;align-items:center;justify-items:stretch}
+  .wheel-box{width:min(66vh,580px,46vw);margin:0}
+  .mission h2{font-size:clamp(28px,3.4vw,44px)}
+  .mission p{font-size:17px;max-width:460px}
+  .pip{width:42px;height:42px;font-size:18px}
+  .mission{align-items:flex-start;text-align:left}
+  .pips{justify-content:flex-start}
+  #s-wheel .wrap > .wheel-col{order:1;display:flex;justify-content:center}
+  #s-wheel .wrap > .mission{order:2}
+}
+
+/* ======================= SHEET (fact / qr / admin) ======================= */
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(3,8,22,.72);backdrop-filter:blur(6px);padding:0}
+.sheet.on{display:flex;animation:fade .25s}
+.panel{width:100%;max-width:580px;max-height:94dvh;max-height:94vh;overflow-y:auto;background:var(--cream);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.45);animation:up .38s cubic-bezier(.2,.9,.25,1)}
+@media (min-width:700px){.sheet{align-items:center;padding:20px}.panel{border-radius:28px;padding:28px}}
+.ftag{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid #E3DDCB;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.panel h3{font-size:clamp(20px,4.5vw,26px);line-height:1.2;margin:12px 0 4px;letter-spacing:-.01em}
+.gopts{display:grid;gap:10px;margin:14px 0 6px}
+.gopt{padding:15px 16px;border-radius:16px;background:#fff;border:2px solid #E3DDCB;font-weight:700;font-size:16px;text-align:left;color:var(--ink);transition:all .15s;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gopt:active{transform:scale(.98)}
+.gopt.right{border-color:var(--ok);background:#E7F8EE}
+.gopt.wrong{border-color:var(--red);background:#FDECEC}
+.gopt:disabled{cursor:default}
+.verdict{padding:11px 14px;border-radius:14px;font-weight:800;margin-top:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.verdict.ok{background:#E7F8EE;color:#0E7A3A}.verdict.no{background:#FFF3DC;color:#8A5A00}
+.big{font-size:clamp(40px,11vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 6px;background:linear-gradient(135deg,var(--red),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel p.body{font-size:15.5px;line-height:1.55;color:#26335A}
+.src{margin-top:10px;font-size:11.5px;color:#6A7590;display:flex;gap:6px;align-items:flex-start}
+.actions{display:grid;gap:10px;margin-top:16px}
+.actions .row{display:flex;gap:10px;flex-wrap:wrap}
+.actions .row .btn{flex:1;min-width:140px}
+.panel .btn.ghost{background:#fff;border:2px solid #E3DDCB;color:var(--ink)}
+.qr{display:grid;place-items:center;padding:16px;background:#fff;border-radius:18px;margin:12px auto;width:max-content;max-width:100%}
+.qr svg{width:min(62vw,260px);height:auto;display:block}
+.xbtn{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #E3DDCB;font-size:18px;color:#4A5879}
+.panel{position:relative}
+
+/* ======================= FINISH ======================= */
+.hero-card{border-radius:26px;padding:22px 20px;background:linear-gradient(145deg,#173172,#0E2158 60%,#1B1442);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center;position:relative;overflow:hidden}
+.hero-card::after{content:"";position:absolute;inset:-40% -20% auto auto;width:300px;height:300px;background:radial-gradient(circle,rgba(244,98,43,.35),transparent 65%)}
+.persona{font-size:clamp(26px,6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0}
+.scoreRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0;position:relative;z-index:1}
+.score{min-width:92px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.score b{display:block;font-size:24px;line-height:1.1}
+.score span{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.learned{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;position:relative;z-index:1}
+.learned .chip{font-size:12px}
+.code{margin:14px auto 2px;padding:12px 18px;border-radius:16px;background:#fff;color:var(--ink);display:inline-block;position:relative;z-index:1}
+.code b{font-size:28px;letter-spacing:.14em;display:block;line-height:1.1}
+.code span{font-size:11.5px;color:#4A5879;display:block;max-width:300px}
+.sect{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin:20px 0 10px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+
+/* ======================= HUB CARDS ======================= */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.xcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .2s,border-color .2s}
+.xcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.35)}
+.xcard.pick .frame{margin-top:40px}
+.xcard.pick{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn),0 14px 36px rgba(245,185,61,.18)}
+.ribbon{position:absolute;top:10px;left:10px;z-index:2;background:var(--warn);color:#2A1B00;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.04em}
+.frame{margin:12px 12px 0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.2);aspect-ratio:16/10;position:relative;display:flex;flex-direction:column}
+.frame-bar{display:flex;align-items:center;gap:5px;padding:5px 8px;background:#E8ECF4;flex:none}
+.frame-bar i{width:7px;height:7px;border-radius:50%;background:#C3CBDD}
+.frame-bar span{margin-left:6px;font-size:10px;color:#52607F;background:#fff;border-radius:6px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;font-weight:600}
+.frame-body{flex:1;position:relative;background:#F4F6FB;min-height:0}
+.frame-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.fb{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:6px;padding:12px 14px;color:var(--ink);background:linear-gradient(160deg,#fff,#E9EFFB)}
+.frame.noimg .fb{display:flex}
+.frame.noimg img{display:none}
+.fb .e{font-size:30px;line-height:1}
+.fb b{font-size:14px}
+.fb .sk{height:6px;border-radius:4px;background:#D6DEEE}
+.fb .sk:nth-child(4){width:80%}.fb .sk:nth-child(5){width:55%}
+.xbody{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.xbody h4{font-size:17px;letter-spacing:-.01em}
+.xbody p{font-size:13px;color:#C6D2EE;line-height:1.45;flex:1}
+.why{font-size:12.5px;font-weight:700;color:var(--warn)}
+.xact{display:flex;gap:8px;margin-top:8px}
+.xact .btn{flex:1;padding:11px 12px;font-size:14px}
+.xact .btn.qrb{flex:none;width:48px;padding:0}
+
+/* ======================= TOAST / CONFETTI ======================= */
+#toast{position:fixed;left:50%;bottom:calc(60px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:#fff;color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;z-index:90;transition:all .3s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+
+/* ======================= ANIMATION ======================= */
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes tick{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(7deg)}}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.bulb{animation:twinkle 1.2s infinite}.bulb:nth-child(2n){animation-delay:.6s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-height:640px){.legal{display:none}}
+</style>
+</head>
+<body>
+<!--
+=====================================================================
+ HDFC MUTUAL FUND · WHEEL OF FACTS · GROWW NEXT '26 STALL EXPERIENCE
+ Single-file, works offline (double-click) or hosted. Edit CONFIG below.
+
+ FILES YOU CAN DROP NEXT TO THIS HTML (all optional – graceful fallbacks):
+   logo: set in the <img id="logoImg"> tag in the header (currently files.hdfcfund.com)
+   assets/shots/sip.png               screenshot of /calculators
+   assets/shots/quiz.png              screenshot of /learn/quiz
+   assets/shots/learnsip.png          screenshot of /learn/sip
+   assets/shots/handbooks.png         screenshot of /learn/deep-dives/handbooks
+   assets/shots/funds.png             screenshot of /explore/mutual-funds
+   assets/shots/chat.png              screenshot of the "Ask Me" chatbot
+   assets/shots/whatsapp.png          screenshot of Invest-via-WhatsApp section
+   assets/shots/blog.png              screenshot of /learn/blog
+ (16:10 landscape PNG/JPG, ~1200px wide is plenty)
+
+ LEAD CAPTURE (pick either / both; leave blank = stored on device only)
+   1) LEAD_ENDPOINT – any URL accepting a JSON POST (Google Apps Script web app,
+      Power Automate "When an HTTP request is received", Zapier/Make webhook).
+   2) GOOGLE_FORM  – paste the form's  .../formResponse  URL and map each field
+      to its entry.XXXXXXXX id (Form → ⋮ → Get pre-filled link shows the ids).
+   Each visitor has a lead_id. Rows are sent at: lead (details captured),
+   profile (4 taps done), finish (story reached), session_end (reset/idle).
+   De-duplicate by lead_id and keep the latest row.
+   Offline? Rows queue on the device and auto-retry. Staff admin: long-press the
+   logo for 1.5 s (PIN below) → export CSV / sync / clear.
+=====================================================================
+-->
+
+<div id="app">
+  <header class="bar">
+    <div class="bar-l">
+      <span class="chip live">Groww Next ’26</span>
+      <span class="chip" id="hud">⭐ <b id="hudPts">0</b> pts</span>
+    </div>
+    <div class="logo" id="logo" aria-label="HDFC Mutual Fund">
+      <img src="https://files.hdfcfund.com/CampaignImages/Logo/HDFC-Logo_HDFC-Logo.jpg" alt="" id="logoImg" onerror="this.style.display='none';var f=document.getElementById('logoFb');if(f)f.hidden=false;">
+      <span class="logo-fallback" id="logoFb" hidden><b>HDFC</b><i>MUTUAL FUND</i></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= WELCOME ================= -->
+    <section class="screen active" id="s-welcome" aria-label="Welcome">
+      <svg class="skyline" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#1E3A80">
+          <rect x="0" y="170" width="70" height="130"/><rect x="80" y="120" width="55" height="180"/><rect x="145" y="190" width="80" height="110"/>
+          <rect x="235" y="90" width="48" height="210"/><rect x="293" y="150" width="90" height="150"/><rect x="393" y="60" width="40" height="240"/>
+          <rect x="443" y="130" width="75" height="170"/><rect x="528" y="180" width="60" height="120"/><rect x="598" y="100" width="50" height="200"/>
+          <rect x="658" y="160" width="85" height="140"/><rect x="753" y="70" width="44" height="230"/><rect x="807" y="140" width="70" height="160"/>
+          <rect x="887" y="190" width="60" height="110"/><rect x="957" y="110" width="52" height="190"/><rect x="1019" y="165" width="80" height="135"/><rect x="1109" y="125" width="91" height="175"/>
+        </g>
+      </svg>
+      <div class="wrap">
+        <span class="kick">🎡 Live at our stall</span>
+        <h1>Spin the <em>Wheel of Facts</em></h1>
+        <p class="sub">India’s mutual fund story in a few spins. Guess it, learn it, level up. <span class="hinglish">Ghumao. Jaano. Badho.</span></p>
+        <div class="teaser" aria-label="Teaser fact">
+          <div class="num" id="teaserNum">₹0 Cr</div>
+          <p><b>Did you know?</b> That’s what Indians invested through SIPs in <u>October 2026 alone</u>. Spin to find out what else is hiding in the data.</p>
+        </div>
+        <div class="stats">
+          <span class="chip">⏱ ~2 minutes</span><span class="chip">🧠 Learn 3+ facts</span><span class="chip">📊 Data from AMFI</span>
+        </div>
+        <button class="btn" id="startBtn">Start playing →</button>
+      </div>
+    </section>
+
+    <!-- ================= LEAD ================= -->
+    <section class="screen" id="s-lead" aria-label="Your details">
+      <div class="wrap" style="justify-content:center">
+        <form class="card" id="leadForm" novalidate autocomplete="off">
+          <div class="qlabel">Step 1 of 2</div>
+          <h2>First, who’s playing?</h2>
+          <p class="lead">Add your details to unlock the wheel. Our team may reach out to help with your mutual fund questions.</p>
+          <div class="field" id="f-name"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="e.g. Ananya Rao" autocomplete="off" maxlength="60"><div class="msg"></div></div>
+          <div class="field" id="f-mobile"><label for="mobile">Mobile number</label>
+            <div class="pfx"><span>+91</span><input id="mobile" name="mobile" type="tel" inputmode="numeric" placeholder="98XXXXXXXX" maxlength="16" autocomplete="off"></div><div class="msg"></div></div>
+          <div class="or">OR</div>
+          <div class="field" id="f-email"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" autocomplete="off" maxlength="80"><div class="msg"></div></div>
+          <label class="consent" id="f-consent"><input type="checkbox" id="consent">
+            <span>I agree to be contacted by HDFC Mutual Fund / HDFC Asset Management Company Ltd. via call, SMS, email or WhatsApp about mutual fund information and services, and to my details being stored for this purpose. I can withdraw consent any time.</span></label>
+          <div class="msg" id="consentMsg" style="color:var(--red);font-size:12px;font-weight:600;margin:-8px 0 10px;display:none">Please tick the consent box to continue.</div>
+          <button class="btn block" type="submit">Unlock the wheel 🎡</button>
+          <div class="backrow"><button type="button" class="link" id="leadBack">← Back</button><span style="font-size:11px;color:#6A7590">🔒 Your details stay with HDFC MF</span></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="screen" id="s-profile" aria-label="Quick questions">
+      <div class="wrap" style="justify-content:center">
+        <div class="card" id="profCard">
+          <div class="prog"><i id="progBar"></i></div>
+          <div class="qlabel" id="qLabel"></div>
+          <h2 id="qTitle"></h2>
+          <p class="lead" id="qSub" style="margin-bottom:0"></p>
+          <div class="opts" id="qOpts"></div>
+          <div class="backrow"><button class="link" id="qBack">← Back</button><span style="font-size:11px;color:#6A7590">Tap an option to continue</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHEEL ================= -->
+    <section class="screen" id="s-wheel" aria-label="Wheel of Facts">
+      <div class="wrap">
+        <div class="wheel-col">
+          <div class="wheel-box" id="wheelBox">
+            <svg class="pointer" id="pointer" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52 L4 14 A20 20 0 1 1 40 14 Z" fill="#E2232A" stroke="#fff" stroke-width="3"/><circle cx="22" cy="18" r="6" fill="#fff"/></svg>
+            <div class="wheel-rot" id="wheelRot"></div>
+            <button class="hub-btn" id="spinBtn" aria-label="Spin the wheel">SPIN</button>
+          </div>
+        </div>
+        <div class="mission">
+          <span class="kick" id="greet">Let’s go</span>
+          <h2>Spin <em id="spinsLeft">3</em> times. Collect the facts.</h2>
+          <div class="pips" id="pips"></div>
+          <p id="wheelHint">Tap SPIN — wherever the pointer lands, you’ll get a quick “Did you know?” challenge.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINISH ================= -->
+    <section class="screen" id="s-finish" aria-label="Your Investor Story">
+      <div class="wrap">
+        <div class="hero-card">
+          <span class="kick" id="finKick">🎉 Level unlocked</span>
+          <div class="persona" id="persona"></div>
+          <p class="sub" id="personaSub" style="margin:0 auto;position:relative;z-index:1"></p>
+          <div class="scoreRow">
+            <div class="score"><b id="scPts">0</b><span>Points</span></div>
+            <div class="score"><b id="scRight">0/0</b><span>Guesses right</span></div>
+            <div class="score"><b id="scFacts">0</b><span>Facts learned</span></div>
+          </div>
+          <div class="learned" id="learned"></div>
+          <div class="code" id="deskCode"><span>Your play code</span><b id="codeVal"></b><span id="codeMsg"></span></div>
+        </div>
+        <div class="sect">⭐ Picked for you</div>
+        <div class="grid" id="recGrid"></div>
+        <div class="cta-row">
+          <button class="btn" id="toHub">Explore more from HDFC MF →</button>
+          <button class="btn ghost" id="moreSpins">🎡 Keep spinning</button>
+          <button class="btn ghost" id="nextPlayer">Next player ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HUB ================= -->
+    <section class="screen" id="s-hub" aria-label="Explore more">
+      <div class="wrap">
+        <span class="kick">🚀 Keep exploring</span>
+        <h2 style="font-size:clamp(24px,5vw,38px);letter-spacing:-.02em;margin:4px 0 4px">Pick your next move</h2>
+        <p class="sub" style="margin-bottom:12px">Tap <b>Open</b> to explore here, or <b>📱</b> to scan a QR and continue on your own phone.</p>
+        <div class="grid" id="hubGrid"></div>
+        <div class="cta-row">
+          <button class="btn ghost" id="backStory">← My Investor Story</button>
+          <button class="btn" id="nextPlayer2">Next player ↻</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="legal">Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Facts shown are for investor education only and are not investment advice or a recommendation. Industry data: AMFI (October 2026). Company data: hdfcfund.com.</footer>
+</div>
+
+<!-- sheet (fact / QR / admin) -->
+<div class="sheet" id="sheet" aria-hidden="true"><div class="panel" role="dialog" aria-modal="true" id="panel"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   CONFIG – edit here
+   ===================================================================== */
+const CONFIG = {
+  EVENT: "Groww Next ’26",
+  LEAD_ENDPOINT: "",                 // JSON POST target (Apps Script / Power Automate / webhook)
+  GOOGLE_FORM: { url:"https://docs.google.com/forms/d/e/1FAIpQLSfWZjyxoh38EewNDjdT5rMgjKaYGItacmQidzt5a0Hgg84mUQ/formResponse", fields:{
+    lead_id:"entry.494500800", stage:"entry.2140938263", name:"entry.828504356", mobile:"entry.726366321", email:"entry.1849522867",
+    age:"entry.88223353", city:"entry.1955305682", sips:"entry.800825315", goal:"entry.950204866",
+    persona:"entry.1244345270", points:"entry.945249378", facts:"entry.2073490004", ctas:"entry.1102347298", code:"entry.372856590", ts:"entry.2030528145" } },
+  ADMIN_PIN: "2811",                 // staff PIN for the hidden admin panel
+  SPINS_TO_UNLOCK: 3,                // spins before the Investor Story appears
+  IDLE_RESET_SEC: 120,               // auto-reset to welcome after inactivity
+  SHOW_DESK_CODE: true,
+  DESK_MESSAGE: "Show this code at our desk — our team will be happy to answer your questions.",
+  BASE: "https://www.hdfcfund.com",
+  UTM: "utm_source=groww_next_26&utm_medium=stall_game&utm_campaign=wheel_of_facts",
+  WHATSAPP_NUMBER: "918270682706",   // WhatsApp number from hdfcfund.com
+  CHATBOT_URL: "https://www.hdfcfund.com/", // site hosts the "Ask Me" bubble (bottom-right)
+  SHOTS_DIR: "assets/shots/"
+};
+
+/* =====================================================================
+   CONTENT – wheel segments, facts, destinations
+   Sources: AMFI Monthly Note Oct 2026 & AMFI MF data page, hdfcfund.com,
+   exchange4media (Aug 2018), Best Media Info (World Investor Week 2024)
+   ===================================================================== */
+const SEGS = [
+  {icon:"💸",label:"SIP Power"}, {icon:"👥",label:"10 Cr Club"}, {icon:"🪙",label:"₹250 Start"}, {icon:"🔁",label:"Auto-pilot"},
+  {icon:"📈",label:"68 Months"}, {icon:"🚀",label:"FY Race"},   {icon:"⚡",label:"1.6 L / Day"}, {icon:"🗂️",label:"28.78 Cr"},
+  {icon:"📣",label:"Sahi Hai"},  {icon:"⚠️",label:"SIP Rule"},   {icon:"🌍",label:"Vs World"},   {icon:"🏛️",label:"HDFC Story"}
+];
+
+const FACTS = [
+ {id:"sip-oct",seg:0,tag:"SIP Power",big:"₹32,160 Cr",
+  q:"How much did Indians invest through SIPs in October 2026 alone?",opts:["₹14,500 Cr","₹32,160 Cr","₹58,000 Cr"],ans:1,
+  title:"One month. ₹32,160 crore.",
+  body:"That is the third month in a row above ₹32,000 Cr, and about 8.9% more than October 2025 (₹29,529 Cr). Millions of small monthly instalments, adding up to a river.",
+  src:"AMFI Monthly Note, Oct 2026 (released 11 Nov 2026)",cta:"sip"},
+ {id:"sip-accts",seg:1,tag:"10 Cr Club",big:"~10 Crore",
+  q:"How many SIP accounts contributed in October 2026?",opts:["About 2 crore","About 5 crore","Nearly 10 crore"],ans:2,
+  title:"Nearly 10 crore SIP accounts",
+  body:"9,99,87,082 SIP accounts contributed in October 2026, up from about 9.45 crore a year earlier. (One investor can run several SIPs, so accounts are not the same as people.)",
+  src:"AMFI Monthly Note, Oct 2026",cta:"sip"},
+ {id:"sip-aum",seg:1,tag:"10 Cr Club",big:"21.2%",
+  q:"What share of the industry’s total AUM now sits in SIP assets?",opts:["About 5%","About 21%","About 50%"],ans:1,
+  title:"Habit is the backbone",
+  body:"SIP assets stood at ₹17.68 lakh crore, which is 21.2% of the industry’s ₹83.39 lakh crore AUM. Regular investing is no longer a side-story; it is a big chunk of the whole picture.",
+  src:"AMFI Monthly Note, Oct 2026",cta:"learnsip"},
+ {id:"chhoti",seg:2,tag:"₹250 Start",big:"₹250",
+  q:"What is the smallest monthly SIP instalment possible under Chhoti SIP?",opts:["₹250","₹2,500","₹10,000"],ans:0,
+  title:"Start with less than a movie ticket combo",
+  body:"SIP instalments can start at ₹500 a month, or ₹250 under Chhoti SIP (scheme rules apply). Investing is about steady habits more than big wallets.",
+  src:"AMFI – Mutual Fund (SIP explainer)",cta:"sip"},
+ {id:"autopilot",seg:3,tag:"Auto-pilot",big:"Auto-pilot",
+  q:"A SIP works most like which everyday money habit?",opts:["A recurring deposit","A lottery ticket","A one-time bonus"],ans:0,
+  title:"Set it once. Let it run.",
+  body:"AMFI likens a SIP to a recurring deposit: a standing instruction debits your bank account on a fixed date. Investing regularly also supports rupee cost averaging, so you don’t have to time the market. Unlike an RD, returns are not guaranteed: mutual funds are subject to market risks.",
+  src:"AMFI – Mutual Fund (SIP explainer)",cta:"learnsip"},
+ {id:"streak",seg:4,tag:"68 Months",big:"68 months",
+  q:"For how many months in a row have equity mutual funds seen net inflows (till Oct 2026)?",opts:["12 months","36 months","68 months"],ans:2,
+  title:"68 months and counting",
+  body:"Equity funds have recorded net inflows for 68 consecutive months, including ₹32,994 Cr in October 2026. That is a long run of Indians choosing to keep investing.",
+  src:"AMFI Monthly Note, Oct 2026",cta:"funds"},
+ {id:"fy",seg:5,tag:"FY Race",big:"₹3.5 L Cr",
+  q:"Roughly how much came in via SIPs during the whole of FY 2025-26?",opts:["₹1.2 lakh crore","₹2.2 lakh crore","₹3.5 lakh crore"],ans:2,
+  title:"FY26: ₹3,49,589 crore",
+  body:"Up from ₹2,89,352 Cr in FY25. And FY27 is already at ₹2,22,758 Cr after just seven months (April to October 2026).",
+  src:"AMFI – Mutual Fund data (SIP table)",cta:"sip"},
+ {id:"daily",seg:6,tag:"1.6 L / Day",big:"≈1.6 lakh",
+  q:"About how many new SIPs were registered every day in October 2026?",opts:["About 16,000","About 1.6 lakh","About 16 lakh"],ans:1,
+  title:"A new SIP every second or so",
+  body:"50.68 lakh new SIPs were registered in October 2026 (about 1.6 lakh a day). The honest flip side: 59.12 lakh SIPs ended or were discontinued. SIPs reward people who stay the course.",
+  src:"AMFI – Mutual Fund data (SIP table); daily average is our calculation",cta:"quiz"},
+ {id:"folios",seg:7,tag:"28.78 Cr",big:"28.78 Cr",
+  q:"How many mutual fund folios (accounts) exist in India as of Oct 2026?",opts:["2.87 crore","28.78 crore","287.8 crore"],ans:1,
+  title:"28,78,11,511 folios",
+  body:"A folio is your account with a fund house, so one investor can hold several. Net 15.80 lakh new folios were added in October alone, and equity-oriented funds hold 67% of all folios.",
+  src:"AMFI Monthly Note, Oct 2026",cta:"funds"},
+ {id:"sahi",seg:8,tag:"Sahi Hai",big:"50 lakh",
+  q:"AMFI’s “Mutual Funds Sahi Hai” began in March 2017. How many new investors did its chairman credit it with in year one?",opts:["5 lakh","50 lakh","5 crore"],ans:1,
+  title:"Myth-busting works",
+  body:"The campaign used everyday conversations instead of jargon to bust the “mutual funds are only for experts” myth. AMFI’s chairman at the time credited it with 50 lakh new investors in its first 12 months.",
+  src:"exchange4media, 27 Aug 2018",cta:"blog"},
+ {id:"bfp",seg:8,tag:"Sahi Hai",big:"3.4 Cr+",
+  q:"AMFI’s “Bharat Farq Pehchanega” (World Investor Week 2024) helped people spot what?",opts:["Festive discounts","Financial frauds","Cricket stats"],ans:1,
+  title:"Informed investors are safer investors",
+  body:"The campaign crossed 34 million engagements (3.4 crore+) and 85,000+ people took a pledge to be informed investors. Tip: complete KYC and invest only through official, registered channels.",
+  src:"Best Media Info – AMFI campaign coverage",cta:"handbooks"},
+ {id:"rule",seg:9,tag:"SIP Rule",big:"3 misses",
+  q:"Under SEBI guidelines, a monthly SIP is treated as ceased after how many consecutive failed instalments?",opts:["1","3","12"],ans:1,
+  title:"Keep balance on SIP day",
+  body:"Three consecutive failed instalments end a daily, weekly, fortnightly or monthly SIP (two for less frequent SIPs). A tiny habit, like keeping a buffer in the account, protects your investing streak.",
+  src:"AMFI – Mutual Fund (SIP explainer)",cta:"learnsip"},
+ {id:"world",seg:10,tag:"Vs World",big:"₹2.73 L Cr",
+  q:"Jan–Sep 2026: Indian equity funds saw net inflows of ₹2,73,111 Cr. What did US equity funds see?",opts:["Even bigger inflows","Net redemptions (~$788 bn)","Exactly zero"],ans:1,
+  title:"India kept investing",
+  body:"AMFI’s October note compares flows: Indian equity funds recorded net inflows of ₹2,73,111 Cr over Jan–Sep 2026, while US equity funds saw net redemptions of about $788 billion.",
+  src:"AMFI Monthly Note, Oct 2026 (global comparison)",cta:"funds"},
+ {id:"hdfc",seg:11,tag:"HDFC Story",big:"1.7 Cr+",
+  q:"How many investors does HDFC Mutual Fund say it serves?",opts:["17 lakh","1.7 crore+","7 crore+"],ans:1,
+  title:"1.7 crore+ investors trust us",
+  body:"That is the number on our homepage today. Our HDFC Flexi Cap Fund started on 1 January 1995, so it has seen over 30 years of market ups and downs. Past performance may or may not be sustained in future.",
+  src:"hdfcfund.com (homepage)",cta:"funds"},
+ {id:"wa",seg:11,tag:"HDFC Story",big:"WhatsApp",
+  q:"Besides our website and phone line, which chat app lets you invest with HDFC Mutual Fund?",opts:["WhatsApp","Snapchat","Spotify"],ans:0,
+  title:"Invest in a chat",
+  body:"You can start from a WhatsApp chat on 8270682706, from the website, or by calling 1800 3010 6767. Investing, meet the apps you already use all day.",
+  src:"hdfcfund.com (“Ways to invest”)",cta:"whatsapp"}
+];
+
+const U = p => CONFIG.BASE + p;
+const DEST = {
+  sip:{ico:"🧮",title:"Calculate your SIP",desc:"15 calculators: SIP, Step-up SIP, Goal SIP, Retirement, Child education cost, XIRR and more.",btn:"Try calculators",path:"/calculators",shot:"sip"},
+  quiz:{ico:"🧠",title:"Friday Quiz",desc:"Our weekly investing quiz. Test your Investor IQ and learn something new every week.",btn:"Take the quiz",path:"/learn/quiz",shot:"quiz"},
+  learnsip:{ico:"🔁",title:"Zindagi Ke Liye SIP",desc:"Understand SIPs in plain language, from why they work to how to start.",btn:"Explore SIP",path:"/learn/sip",shot:"learnsip"},
+  handbooks:{ico:"📘",title:"Mutual Fund Handbooks",desc:"Know your investor type and get a mutual fund handbook, made for first-timers and pros.",btn:"Get handbooks",path:"/learn/deep-dives/handbooks",shot:"handbooks"},
+  funds:{ico:"🧭",title:"Explore our funds",desc:"Browse by category: Equity, Debt, Hybrid, Index, Tax Saver, ETFs and goal-based solutions.",btn:"Browse funds",path:"/explore/mutual-funds",shot:"funds"},
+  chat:{ico:"💬",title:"Ask Me chatbot",desc:"Got a question? Open our website and tap the “Ask Me” chat bubble at the bottom right.",btn:"Open chatbot",url:CONFIG.CHATBOT_URL,shot:"chat",urlLabel:"hdfcfund.com · Ask Me"},
+  whatsapp:{ico:"🟢",title:"Invest on WhatsApp",desc:"Start a chat with HDFC Mutual Fund on WhatsApp. No forms, no fuss.",btn:"Open WhatsApp",url:"https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hi HDFC Mutual Fund, I met you at Groww Next ’26."),shot:"whatsapp",urlLabel:"wa.me/"+CONFIG.WHATSAPP_NUMBER,noUtm:true},
+  blog:{ico:"📰",title:"MF Simplified (Blog)",desc:"Bite-size reads on NFOs, arbitrage funds, alpha/beta, CAGR and more.",btn:"Read the blog",path:"/learn/blog",shot:"blog"}
+};
+const HUB_ORDER = ["sip","quiz","funds","chat","whatsapp","learnsip","handbooks","blog"];
+
+const QUESTIONS = [
+ {key:"age",label:"Question 1 of 4",title:"Your age bracket?",sub:"So we can tailor your story.",opts:[["18–24","🎓"],["25–34","💼"],["35–44","🏡"],["45–54","📊"],["55+","🌅"]]},
+ {key:"city",label:"Question 2 of 4",title:"Where do you live?",sub:"Mutual funds are for every corner of India.",opts:[["Tier 1","🏙️","Metros like Mumbai, Delhi, Bengaluru"],["Tier 2","🌆","Pune, Jaipur, Lucknow…"],["Tier 3 & beyond","🏘️","Smaller cities & towns"]]},
+ {key:"sips",label:"Question 3 of 4",title:"How many SIPs are running right now?",sub:"No wrong answers. Everyone starts somewhere.",opts:[["None yet","🌱","I'm just getting started","0"],["1–2","🌿","","1-2"],["3–5","🌳","","3-5"],["6 or more","🏆","","6+"]]},
+ {key:"goal",label:"Question 4 of 4",title:"What are you investing for?",sub:"Pick the goal closest to your heart.",opts:[["Long-term wealth","🏡","","wealth"],["Save tax","🧾","","tax"],["Retirement","🏖️","","retire"],["Child’s future","🎓","","child"],["A big goal / travel","✈️","","goal"]]}
+];
+
+const PERSONAS = {
+  "0":{n:"The Curious Starter 🌱",s:"You’re one small step from joining India’s ~10 crore SIP club. Even ₹500 a month (or ₹250 under Chhoti SIP) is a real start."},
+  "1-2":{n:"The Habit Builder 🌿",s:"You’ve already got the hardest part going: consistency. Your next level-up could be a step-up SIP as your income grows."},
+  "3-5":{n:"The Portfolio Builder 🌳",s:"Several SIPs, several goals. Time to check that each SIP has a purpose, a time horizon and a risk level that fits you."},
+  "6+":{n:"The Compounding Champion 🏆",s:"With six or more SIPs you’re a seasoned pro. Keep reviewing your goals and keep that streak alive."}
+};
+const GOALTXT = {wealth:"long-term wealth",tax:"saving tax",retire:"a comfortable retirement",child:"your child’s future",goal:"a big goal"};
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const mem = {};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return (k in mem)?mem[k]:d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ mem[k]=v; } }
+};
+const REC_KEY="hdfcmf_gn26_records", Q_KEY="hdfcmf_gn26_queue";
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(msg,ms=2200){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),ms); }
+function withUtm(url,id){ if(url.indexOf('wa.me')>-1) return url; const sep=url.indexOf('?')>-1?'&':'?'; return url+sep+CONFIG.UTM+'&utm_content='+encodeURIComponent(id); }
+function destUrl(id){ const d=DEST[id]; const raw=d.url||U(d.path); return d.noUtm?raw:withUtm(raw,id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+let S = null;        // current visitor session
+let cur = 'welcome'; // current screen
+function newSession(){
+  return { id:'L'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase(),
+    code:'HM-'+String(Math.floor(1000+Math.random()*9000)), ts:new Date().toISOString(), name:'',mobile:'',email:'',
+    age:'',city:'',sips:'',goal:'',persona:'',points:0,spins:0,right:0,seen:[],ctas:[],finished:false,stage:'' };
+}
+S = newSession();
+
+/* =====================================================================
+   SCREENS
+   ===================================================================== */
+function show(name){
+  cur=name;
+  $$('.screen').forEach(s=>s.classList.toggle('active', s.id==='s-'+name));
+  const sc=$('#s-'+name); if(sc) sc.scrollTop=0;
+  $('#hud').classList.toggle('on', ['wheel','finish','hub'].includes(name));
+  bumpIdle();
+}
+
+/* =====================================================================
+   LEAD STORAGE + SYNC
+   ===================================================================== */
+function snapshot(stage){
+  return { lead_id:S.id, stage, ts:new Date().toISOString(), event:CONFIG.EVENT, name:S.name, mobile:S.mobile, email:S.email,
+    age:S.age, city:S.city, sips:S.sips, goal:S.goal, persona:S.persona, points:S.points, spins:S.spins, guesses_right:S.right,
+    facts:S.seen.join('|'), ctas:S.ctas.join('|'), code:S.code, consent:'yes' };
+}
+function persist(stage){
+  if(stage!=='spin' && stage!=='cta') S.stage=stage;
+  const snap=snapshot(stage);
+  const recs=store.get(REC_KEY,{}); recs[S.id]=snap; store.set(REC_KEY,recs);
+  if(['lead','profile','finish','session_end'].includes(stage) && (CONFIG.LEAD_ENDPOINT || CONFIG.GOOGLE_FORM.url)){
+    const q=store.get(Q_KEY,[]); q.push(snap); store.set(Q_KEY,q); flush();
+  }
+  adminRefresh();
+}
+async function transmit(p){
+  const ctl=('AbortController' in window)?new AbortController():null; const to=setTimeout(()=>ctl&&ctl.abort(),9000);
+  try{
+    if(CONFIG.LEAD_ENDPOINT){
+      await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:ctl?ctl.signal:undefined});
+    }
+    if(CONFIG.GOOGLE_FORM.url){
+      const f=CONFIG.GOOGLE_FORM.fields, b=new URLSearchParams();
+      Object.keys(f).forEach(k=>{ if(f[k]) b.append(f[k], p[k]!==undefined?p[k]:(k==='points'?p.points:'')); });
+      await fetch(CONFIG.GOOGLE_FORM.url,{method:'POST',mode:'no-cors',body:b,signal:ctl?ctl.signal:undefined});
+    }
+  } finally { clearTimeout(to); }
+}
+let flushing=false;
+async function flush(){
+  if(flushing) return; flushing=true;
+  try{
+    let q=store.get(Q_KEY,[]);
+    while(q.length){ try{ await transmit(q[0]); q.shift(); store.set(Q_KEY,q); }catch(e){ break; } }
+  } finally { flushing=false; adminRefresh(); }
+}
+window.addEventListener('online',flush);
+setInterval(flush,30000);
+
+/* =====================================================================
+   WELCOME – count-up teaser
+   ===================================================================== */
+function countUp(){
+  const el=$('#teaserNum'), target=32160; if(reduce){ el.textContent='₹32,160 Cr'; return; }
+  const t0=performance.now(), d=1600;
+  (function step(t){ const p=Math.min(1,(t-t0)/d), e=1-Math.pow(1-p,3); el.textContent='₹'+Math.round(target*e).toLocaleString('en-IN')+' Cr'; if(p<1) requestAnimationFrame(step); })(t0);
+}
+countUp();
+$('#startBtn').addEventListener('click',()=>{ show('lead'); setTimeout(()=>$('#name').focus(),350); });
+
+/* =====================================================================
+   LEAD FORM
+   ===================================================================== */
+function setErr(id,msg){ const f=$('#'+id); f.classList.toggle('err',!!msg); const m=$('.msg',f); if(m) m.textContent=msg||''; }
+$('#leadBack').addEventListener('click',()=>show('welcome'));
+$('#leadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#name').value.trim(), mob=$('#mobile').value.replace(/[\s\-]/g,'').replace(/^(\+?91|0)(?=\d{10}$)/,''), mail=$('#email').value.trim();
+  let ok=true;
+  setErr('f-name',''); setErr('f-mobile',''); setErr('f-email','');
+  if(name.length<2){ setErr('f-name','Please enter your name'); ok=false; }
+  if(mob && !/^[6-9]\d{9}$/.test(mob)){ setErr('f-mobile','Enter a valid 10-digit mobile number'); ok=false; }
+  if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ setErr('f-email','Enter a valid email address'); ok=false; }
+  if(ok && !mob && !mail){ setErr('f-mobile','Add a mobile number or an email'); setErr('f-email','…or an email'); ok=false; }
+  const cons=$('#consent').checked; $('#f-consent').classList.toggle('err',!cons); $('#consentMsg').style.display=cons?'none':'block';
+  if(!cons) ok=false;
+  if(!ok) return;
+  S.name=name; S.mobile=mob; S.email=mail;
+  persist('lead');
+  startProfile();
+});
+
+/* =====================================================================
+   PROFILE QUESTIONS
+   ===================================================================== */
+let qi=0;
+function startProfile(){ qi=0; renderQ(); show('profile'); }
+function renderQ(){
+  const q=QUESTIONS[qi];
+  $('#qLabel').textContent=q.label; $('#qTitle').textContent=q.title; $('#qSub').textContent=q.sub;
+  $('#progBar').style.width=((qi)/QUESTIONS.length*100+8)+'%';
+  const box=$('#qOpts'); box.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const val=o[3]||o[0];
+    const b=document.createElement('button'); b.type='button'; b.className='opt'+((q.opts.length%2===1&&i===q.opts.length-1)?' wide':'');
+    b.innerHTML='<span class="ic">'+o[1]+'</span><span>'+esc(o[0])+'</span>'+(o[2]?'<small>'+esc(o[2])+'</small>':'');
+    if(S[q.key]===val) b.classList.add('sel');
+    b.addEventListener('click',()=>{ S[q.key]=val; $$('.opt',box).forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
+      setTimeout(()=>{ if(qi<QUESTIONS.length-1){ qi++; renderQ(); } else { finishProfile(); } },240); });
+    box.appendChild(b);
+  });
+}
+$('#qBack').addEventListener('click',()=>{ if(qi>0){ qi--; renderQ(); } else show('lead'); });
+function finishProfile(){
+  $('#progBar').style.width='100%';
+  S.persona=(PERSONAS[S.sips]||PERSONAS["0"]).n;
+  persist('profile');
+  enterWheel();
+}
+
+/* =====================================================================
+   WHEEL
+   ===================================================================== */
+const N=SEGS.length, ANG=360/N; let rot=0, spinning=false;
+function pt(r,a){ const t=a*Math.PI/180; return [ (r*Math.sin(t)).toFixed(2), (-r*Math.cos(t)).toFixed(2) ]; }
+function buildWheel(){
+  const R=176, RIM=196, cols=[["#F7F3EA","#0B1635"],["#1E4FA8","#FFFFFF"],["#E2232A","#FFFFFF"]];
+  let svg='<svg viewBox="-200 -200 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wheel with 12 fact segments">';
+  svg+='<defs><radialGradient id="rim" cx="50%" cy="50%" r="50%"><stop offset="86%" stop-color="#14306F"/><stop offset="100%" stop-color="#0A1530"/></radialGradient></defs>';
+  svg+='<circle r="'+RIM+'" fill="url(#rim)" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>';
+  for(let i=0;i<24;i++){ const p=pt(186,i*15); svg+='<circle class="bulb" cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="#FFD36B"/>'; }
+  for(let i=0;i<N;i++){
+    const a1=i*ANG, a2=(i+1)*ANG, p1=pt(R,a1), p2=pt(R,a2), c=cols[i%3];
+    svg+='<g class="seg" data-i="'+i+'">';
+    svg+='<path d="M0,0 L'+p1[0]+','+p1[1]+' A'+R+','+R+' 0 0 1 '+p2[0]+','+p2[1]+' Z" fill="'+c[0]+'" stroke="#0A1530" stroke-width="2.5"/>';
+    svg+='<g transform="rotate('+(a1+ANG/2)+')">';
+    svg+='<text transform="rotate(-90)" x="60" y="4.8" font-size="13" font-weight="800" fill="'+c[1]+'" font-family="Plus Jakarta Sans,system-ui,sans-serif">'+esc(SEGS[i].label)+'</text>';
+    svg+='<text x="0" y="-157" text-anchor="middle" font-size="20" dominant-baseline="middle">'+SEGS[i].icon+'</text>';
+    svg+='</g></g>';
+  }
+  svg+='<circle r="46" fill="#0A1530" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg>';
+  $('#wheelRot').innerHTML=svg;
+}
+buildWheel();
+
+function pips(){
+  const need=CONFIG.SPINS_TO_UNLOCK, box=$('#pips'); box.innerHTML='';
+  for(let i=0;i<need;i++){ const d=document.createElement('div'); d.className='pip'+(i<S.spins?' done':''); d.textContent=i<S.spins?'✓':(i+1); box.appendChild(d); }
+  const sm=document.createElement('small'); sm.textContent=S.spins>=need?'Story unlocked!':(S.spins+' of '+need+' spins'); box.appendChild(sm);
+  $('#spinsLeft').textContent=Math.max(0,need-S.spins)||need;
+}
+function updateHud(){ $('#hudPts').textContent=S.points; }
+function markDoneSegs(){
+  const bySeg={}; FACTS.forEach(f=>{ (bySeg[f.seg]=bySeg[f.seg]||[]).push(f); });
+  $$('.seg').forEach(g=>{ const i=+g.dataset.i; const all=(bySeg[i]||[]).every(f=>S.seen.includes(f.id)); g.classList.toggle('done',all); });
+}
+function enterWheel(){
+  $('#greet').textContent='Hey '+S.name.split(' ')[0]+' 👋';
+  pips(); updateHud(); markDoneSegs();
+  $('#wheelHint').textContent='Tap SPIN. Wherever the pointer lands, you’ll get a quick “Did you know?” challenge.';
+  show('wheel');
+}
+function pickSegment(){
+  const open=[]; for(let i=0;i<N;i++){ if(FACTS.some(f=>f.seg===i && !S.seen.includes(f.id))) open.push(i); }
+  if(!open.length) return -1;
+  return open[Math.floor(Math.random()*open.length)];
+}
+$('#spinBtn').addEventListener('click',()=>{
+  if(spinning) return;
+  const k=pickSegment();
+  if(k<0){ toast('You’ve collected every fact! 🏆'); showFinish(); return; }
+  spinning=true; $('#spinBtn').disabled=true; $('#pointer').classList.add('tick');
+  const jitter=(Math.random()-.5)*(ANG*.6), alpha=k*ANG+ANG/2+jitter;
+  const base=(((-alpha-rot)%360)+360)%360;
+  const turns=reduce?1:(5+Math.floor(Math.random()*2));
+  rot=rot+360*turns+base;
+  const dur=reduce?900:5200, el=$('#wheelRot');
+  el.style.transition='transform '+dur+'ms cubic-bezier(.12,.6,.06,1)';
+  el.style.transform='rotate('+rot+'deg)';
+  let done=false;
+  const end=()=>{ if(done) return; done=true; el.removeEventListener('transitionend',end);
+    $('#pointer').classList.remove('tick'); spinning=false; $('#spinBtn').disabled=false; landOn(k); };
+  el.addEventListener('transitionend',end); setTimeout(end,dur+500);
+});
+
+/* =====================================================================
+   FACT SHEET
+   ===================================================================== */
+function openSheet(html){ const p=$('#panel'); p.innerHTML=html; $('#sheet').classList.add('on'); $('#sheet').setAttribute('aria-hidden','false'); p.scrollTop=0; bumpIdle(); }
+function closeSheet(){ $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true'); }
+$('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet' && !$('#sheet').dataset.lock) closeSheet(); });
+
+function landOn(k){
+  const f=FACTS.find(x=>x.seg===k && !S.seen.includes(x.id));
+  if(!f){ return; }
+  if(navigator.vibrate) try{ navigator.vibrate(60); }catch(e){}
+  S.spins++; S.seen.push(f.id);
+  persist('spin');
+  markDoneSegs(); pips();
+  renderGuess(f);
+}
+function renderGuess(f){
+  openSheet('<div class="ftag">'+SEGS[f.seg].icon+' Did you know?</div>'
+   +'<h3>'+esc(f.q)+'</h3>'
+   +'<div class="gopts">'+f.opts.map((o,i)=>'<button class="gopt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>'
+   +'<div style="text-align:center"><button class="link" id="skipG" style="color:#6A7590">Skip, just show me →</button></div>');
+  $$('.gopt').forEach(b=>b.addEventListener('click',()=>reveal(f,+b.dataset.i)));
+  $('#skipG').addEventListener('click',()=>reveal(f,-1));
+}
+function reveal(f,pick){
+  let gain=0, verdict='';
+  if(pick===f.ans){ gain=20; S.right++; verdict='<div class="verdict ok"><span>🎯 Nailed it!</span><span>+20 pts</span></div>'; if(!reduce) confetti(70); }
+  else if(pick>=0){ gain=5; verdict='<div class="verdict no"><span>💡 Good try. Now you know!</span><span>+5 pts</span></div>'; }
+  S.points+=gain+10; updateHud();
+  persist('spin');
+  const unlock=S.spins>=CONFIG.SPINS_TO_UNLOCK;
+  const allSeen=FACTS.every(x=>S.seen.includes(x.id));
+  const nextLabel=(unlock||allSeen)?'See my Investor Story →':'Spin again ('+S.spins+'/'+CONFIG.SPINS_TO_UNLOCK+') 🎡';
+  const optsHtml=pick>=0?'<div class="gopts">'+f.opts.map((o,i)=>'<button class="gopt '+(i===f.ans?'right':(i===pick?'wrong':''))+'" disabled>'+esc(o)+'<span>'+(i===f.ans?'✓':(i===pick?'✗':''))+'</span></button>').join('')+'</div>':'';
+  openSheet('<div class="ftag">'+SEGS[f.seg].icon+' '+esc(f.tag)+' · +10 pts for learning</div>'
+    +optsHtml+verdict
+    +'<div class="big">'+esc(f.big)+'</div>'
+    +'<h3 style="margin-top:0">'+esc(f.title)+'</h3>'
+    +'<p class="body">'+esc(f.body)+'</p>'
+    +'<div class="src">📎 <span>Source: '+esc(f.src)+'</span></div>'
+    +'<div class="actions"><div class="row">'
+    +'<button class="btn ghost" id="learnMore">🔗 '+esc(DEST[f.cta].btn)+'</button>'
+    +'<button class="btn" id="nextBtn">'+nextLabel+'</button></div></div>');
+  $('#learnMore').addEventListener('click',()=>openDest(f.cta,'fact:'+f.id));
+  $('#nextBtn').addEventListener('click',()=>{ closeSheet(); if(unlock||allSeen) showFinish(); });
+}
+
+/* =====================================================================
+   DESTINATIONS (open + QR)
+   ===================================================================== */
+function logCta(id){ if(!S.ctas.includes(id)) S.ctas.push(id); persist('cta'); }
+function openDest(id,from){
+  logCta(id);
+  const url=destUrl(id);
+  const w=window.open(url,'_blank','noopener');
+  if(!w){ showQr(id); }
+}
+function showQr(id){
+  const d=DEST[id], url=destUrl(id);
+  let svg='';
+  try{ const qr=qrcode(0,'M'); qr.addData(url); qr.make(); svg=qr.createSvgTag({cellSize:6,margin:2,scalable:true}); }catch(e){ svg='<p style="padding:20px">QR unavailable. Open: '+esc(url)+'</p>'; }
+  logCta(id+':qr');
+  openSheet('<button class="xbtn" id="xq" aria-label="Close">✕</button><div class="ftag">📱 Continue on your phone</div><h3>'+esc(d.title)+'</h3>'
+    +'<p class="body">Point your phone camera at the code to open this on your own device.</p><div class="qr">'+svg+'</div>'
+    +'<div class="src" style="justify-content:center;word-break:break-all">'+esc(d.urlLabel||('hdfcfund.com'+(d.path||'')))+'</div>'
+    +'<div class="actions"><button class="btn" id="qdone">Done</button></div>');
+  $('#xq').addEventListener('click',closeSheet); $('#qdone').addEventListener('click',closeSheet);
+}
+function renderCard(id,opts){
+  opts=opts||{}; const d=DEST[id];
+  const art=document.createElement('article'); art.className='xcard'+(opts.pick?' pick':'');
+  const shot=CONFIG.SHOTS_DIR+d.shot+'.png';
+  art.innerHTML=(opts.pick?'<span class="ribbon">⭐ Picked for you</span>':'')
+   +'<div class="frame noimg"><div class="frame-bar"><i></i><i></i><i></i><span>'+esc(d.urlLabel||('hdfcfund.com'+d.path))+'</span></div>'
+   +'<div class="frame-body"><img alt="" loading="lazy" src="'+shot+'"><div class="fb"><span class="e">'+d.ico+'</span><b>'+esc(d.title)+'</b><span class="sk"></span><span class="sk"></span><span class="sk"></span></div></div></div>'
+   +'<div class="xbody"><h4>'+d.ico+' '+esc(d.title)+'</h4>'+(opts.why?'<div class="why">'+esc(opts.why)+'</div>':'')+'<p>'+esc(d.desc)+'</p>'
+   +'<div class="xact"><button class="btn sm" data-open>'+esc(d.btn)+' ↗</button><button class="btn sm ghost qrb" data-qr aria-label="Scan QR to open on phone">📱</button></div></div>';
+  const img=$('img',art), fr=$('.frame',art);
+  img.addEventListener('load',()=>fr.classList.remove('noimg'));
+  img.addEventListener('error',()=>fr.classList.add('noimg'));
+  $('[data-open]',art).addEventListener('click',()=>openDest(id,'hub'));
+  $('[data-qr]',art).addEventListener('click',()=>showQr(id));
+  return art;
+}
+
+/* =====================================================================
+   FINISH + HUB
+   ===================================================================== */
+function recs(){
+  const r=[], why={}, add=(id,w)=>{ if(!r.includes(id)){ r.push(id); why[id]=w; } };
+  if(S.sips==='0'){ add('sip','See what a small monthly SIP can look like'); add('whatsapp','Start a chat, the easiest first step'); }
+  else if(S.sips==='1-2'){ add('sip','Try the Step-up SIP calculator'); add('learnsip','Level up your SIP know-how'); }
+  else if(S.sips==='3-5'){ add('funds','Check each goal has the right fund category'); add('quiz','Test your Investor IQ'); }
+  else { add('handbooks','Deep-dive reading for experienced investors'); add('funds','Review your categories'); }
+  if(S.goal==='retire') add('sip','Plan your '+GOALTXT.retire+' with the Retirement SIP calculator');
+  if(S.goal==='child') add('sip','Estimate the cost of your child’s education');
+  if(S.goal==='tax') add('funds','Explore Tax Saver funds');
+  if(S.goal==='wealth') add('funds','Explore categories for '+GOALTXT.wealth);
+  return {ids:r.slice(0,2),why};
+}
+function showFinish(){
+  const P=PERSONAS[S.sips]||PERSONAS["0"];
+  S.persona=P.n; S.finished=true;
+  $('#persona').textContent=P.n;
+  $('#personaSub').textContent=P.s+(S.goal?' Your focus: '+GOALTXT[S.goal]+'.':'');
+  $('#scPts').textContent=S.points; $('#scRight').textContent=S.right+'/'+S.spins; $('#scFacts').textContent=S.seen.length;
+  const L=$('#learned'); L.innerHTML='';
+  S.seen.forEach(id=>{ const f=FACTS.find(x=>x.id===id); const c=document.createElement('span'); c.className='chip'; c.textContent=SEGS[f.seg].icon+' '+f.big; L.appendChild(c); });
+  $('#deskCode').style.display=CONFIG.SHOW_DESK_CODE?'inline-block':'none';
+  $('#codeVal').textContent=S.code; $('#codeMsg').textContent=CONFIG.DESK_MESSAGE;
+  const R=recs(), g=$('#recGrid'); g.innerHTML=''; R.ids.forEach(id=>g.appendChild(renderCard(id,{pick:true,why:R.why[id]})));
+  persist('finish'); show('finish'); if(!reduce) confetti(160);
+  const left=FACTS.length-S.seen.length; $('#moreSpins').style.display=left>0?'inline-flex':'none';
+}
+$('#moreSpins').addEventListener('click',()=>{ $('#wheelHint').textContent='Bonus spins! '+(FACTS.length-S.seen.length)+' facts left to collect.'; $('#greet').textContent='Bonus round 🎁'; pips(); show('wheel'); });
+$('#toHub').addEventListener('click',showHub);
+$('#backStory').addEventListener('click',()=>show('finish'));
+function showHub(){
+  const R=recs(), g=$('#hubGrid'); g.innerHTML='';
+  const order=R.ids.concat(HUB_ORDER.filter(x=>!R.ids.includes(x)));
+  order.forEach(id=>g.appendChild(renderCard(id,{pick:R.ids.includes(id),why:R.ids.includes(id)?R.why[id]:''})));
+  show('hub');
+}
+$('#nextPlayer').addEventListener('click',resetAll);
+$('#nextPlayer2').addEventListener('click',resetAll);
+
+/* =====================================================================
+   RESET + IDLE
+   ===================================================================== */
+function resetAll(auto){
+  if(S && S.name){ persist('session_end'); }
+  closeSheet(); S=newSession(); spinning=false; $('#spinBtn').disabled=false; $('#pointer').classList.remove('tick');
+  ['name','mobile','email'].forEach(i=>$('#'+i).value=''); $('#consent').checked=false;
+  ['f-name','f-mobile','f-email'].forEach(i=>setErr(i,'')); $('#f-consent').classList.remove('err'); $('#consentMsg').style.display='none';
+  markDoneSegs(); pips(); updateHud(); show('welcome'); countUp();
+  if(auto===true) toast('Ready for the next player 👋');
+}
+let idleT=null;
+function bumpIdle(){ clearTimeout(idleT); if(cur==='welcome'||$('#sheet').dataset.admin) return; idleT=setTimeout(()=>resetAll(true),CONFIG.IDLE_RESET_SEC*1000); }
+['pointerdown','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,bumpIdle,{passive:true}));
+$('#s-welcome').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#startBtn').click(); });
+
+/* =====================================================================
+   CONFETTI
+   ===================================================================== */
+const cv=$('#confetti'), cx=cv.getContext('2d'); let parts=[], raf=null;
+function sizeCv(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; }
+addEventListener('resize',sizeCv); sizeCv();
+function confetti(n){
+  const cols=['#E2232A','#F4622B','#F5B93D','#7FB0FF','#FFFFFF','#22C55E'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:0});
+  if(!raf) raf=requestAnimationFrame(tickC);
+}
+function tickC(){
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); cx.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(p=>{ p.vy+=.45; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.globalAlpha=Math.max(0,1-p.life/110); cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+  parts=parts.filter(p=>p.life<110&&p.y<innerHeight+40);
+  if(parts.length) raf=requestAnimationFrame(tickC); else { raf=null; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* =====================================================================
+   LOGO FALLBACK + ADMIN (staff only)
+   ===================================================================== */
+const lImg=$('#logoImg'), lFb=$('#logoFb');
+function logoFallback(){ lImg.style.display='none'; lFb.hidden=false; }
+lImg.addEventListener('error',logoFallback);
+if(lImg.complete && lImg.naturalWidth===0) logoFallback();
+let pressT=null;
+const logo=$('#logo');
+['pointerdown'].forEach(ev=>logo.addEventListener(ev,()=>{ pressT=setTimeout(openAdmin,1500); }));
+['pointerup','pointerleave','pointercancel'].forEach(ev=>logo.addEventListener(ev,()=>clearTimeout(pressT)));
+addEventListener('keydown',e=>{ if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')) openAdmin(); });
+
+function csvEsc(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function exportCsv(){
+  const recs=Object.values(store.get(REC_KEY,{}));
+  if(!recs.length){ toast('No leads yet'); return; }
+  const cols=['lead_id','ts','event','name','mobile','email','age','city','sips','goal','persona','points','spins','guesses_right','facts','ctas','code','stage','consent'];
+  const csv=[cols.join(',')].concat(recs.map(r=>cols.map(c=>csvEsc(r[c])).join(','))).join('\r\n');
+  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='hdfcmf_groww_next_26_leads_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+}
+function adminHtml(){
+  const n=Object.keys(store.get(REC_KEY,{})).length, p=store.get(Q_KEY,[]).length;
+  const mode=(CONFIG.LEAD_ENDPOINT||CONFIG.GOOGLE_FORM.url)?'Live sync ON':'Local only (no endpoint set)';
+  return '<button class="xbtn" id="xa" aria-label="Close">✕</button><div class="ftag">🔧 Staff panel</div><h3>Leads on this device</h3>'
+   +'<p class="body"><b id="aN">'+n+'</b> leads captured · <b id="aP">'+p+'</b> waiting to sync<br><small>'+mode+'</small></p>'
+   +'<div class="actions"><div class="row"><button class="btn" id="aCsv">⬇ Export CSV</button><button class="btn ghost" id="aSync">↻ Sync now</button></div>'
+   +'<button class="btn ghost" id="aClear">🗑 Clear data on this device</button></div>';
+}
+function adminRefresh(){ const a=$('#aN'); if(a){ a.textContent=Object.keys(store.get(REC_KEY,{})).length; $('#aP').textContent=store.get(Q_KEY,[]).length; } }
+function openAdmin(){
+  const sh=$('#sheet');
+  openSheet('<button class="xbtn" id="xa" aria-label="Close">✕</button><div class="ftag">🔧 Staff panel</div><h3>Enter PIN</h3>'
+   +'<div class="field" style="margin-top:12px"><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" style="width:100%;padding:14px;border-radius:14px;border:2px solid #D9D3C3;font-size:18px"></div>'
+   +'<div class="actions"><button class="btn" id="pinGo">Open</button></div>');
+  sh.dataset.admin='1'; sh.dataset.lock='1'; clearTimeout(idleT);
+  const close=()=>{ delete sh.dataset.admin; delete sh.dataset.lock; closeSheet(); bumpIdle(); };
+  $('#xa').addEventListener('click',close);
+  const go=()=>{ if($('#pin').value!==CONFIG.ADMIN_PIN){ toast('Wrong PIN'); return; }
+    $('#panel').innerHTML=adminHtml();
+    $('#xa').addEventListener('click',close); $('#aCsv').addEventListener('click',exportCsv);
+    $('#aSync').addEventListener('click',()=>{ if(!(CONFIG.LEAD_ENDPOINT||CONFIG.GOOGLE_FORM.url)){ toast('No endpoint configured'); return; } flush(); toast('Syncing…'); });
+    let armed=false; $('#aClear').addEventListener('click',e=>{ if(!armed){ armed=true; e.target.textContent='Tap again to confirm delete'; setTimeout(()=>{armed=false;e.target.textContent='🗑 Clear data on this device';},4000); return; }
+      store.set(REC_KEY,{}); store.set(Q_KEY,[]); adminRefresh(); toast('Cleared'); armed=false; e.target.textContent='🗑 Clear data on this device'; }); };
+  $('#pinGo').addEventListener('click',go); $('#pin').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+  setTimeout(()=>$('#pin')&&$('#pin').focus(),100);
+}
+
+/* test hook (harmless in production) */
+window.__wheel={S:()=>S,CONFIG,FACTS,SEGS};
+pips(); updateHud();
+})();
+</script>
+</body>
+</html>
